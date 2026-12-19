@@ -117,7 +117,7 @@ src/
 
 ### Prerequisites
 
-- Node.js 18 or newer
+- Node.js 20.19.0 or newer
 - A Vinmonopolet API key from [api.vinmonopolet.no](https://api.vinmonopolet.no)
 ### Install
 
