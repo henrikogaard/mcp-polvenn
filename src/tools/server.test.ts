@@ -154,6 +154,7 @@ describe("MCP server (end-to-end over in-memory transport)", () => {
     await client.close();
     await server.close();
     vi.unstubAllGlobals();
+    vi.useRealTimers();
   });
 
   async function callTool(name: string, args: Record<string, unknown> = {}) {
@@ -297,6 +298,8 @@ describe("MCP server (end-to-end over in-memory transport)", () => {
   });
 
   it("returns external feed results for source=external searches", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-09-16T12:00:00Z"));
     await setConfig("release_feed_url", "https://feed.test");
     stubFetchRoutes([releaseFeedRoute]);
 
